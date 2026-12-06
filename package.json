@@ -8,7 +8,8 @@
     "example": "examples"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "test:revisions": "node scripts/check-revision-vectors.mjs"
   },
   "repository": {
     "type": "git",

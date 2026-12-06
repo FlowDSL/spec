@@ -207,6 +207,18 @@ Node versions follow semver:
 
 Before bumping major versions, update all FlowDSL documents that reference this `operationId`.
 
+The full rules, including new required settings and new permission scopes (both major), are in [Revisions and Compatibility §6.6](/docs/reference/revisions#66-node-manifests). Tools compute the class from the two manifests and refuse a smaller bump.
+
+### Permission scopes (`x-scopes`)
+
+A node that acts in a person's account lists the scopes it needs, per provider, so a tool can tell what an upgrade newly needs without running the node:
+
+```json
+{ "x-scopes": { "microsoft-365": ["Mail.ReadWrite"], "google": ["https://www.googleapis.com/auth/gmail.modify"] } }
+```
+
+A new scope is a breaking change and needs the person's consent.
+
 ## settings schema
 
 The `settings` field is a JSON Schema Draft-07 object describing the node's static configuration. The runtime validates the `settings` provided in the FlowDSL node definition against this schema at startup.

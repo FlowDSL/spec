@@ -17,6 +17,9 @@ FlowDSL follows [Semantic Versioning](https://semver.org/).
 - NodeRuntime.invocation enum expanded to support 9 transport protocols
 
 ### Added
+- [Revisions and Compatibility](docs/reference/revisions.md): canonical form (RFC 8785) and document hash, the lock (node manifests, sub-flows, consumed schema snapshots), the revision hash, the flow interface digest, compatibility classes (patch / minor / breaking) with direction rules for accepted and produced packets, the consent list, and semver bump rules. No schema change; documents stay valid without it.
+- `vectors/revisions.json` shared test vectors; `scripts/revision.mjs` JavaScript reference for the hashes and `scripts/check-revision-vectors.mjs`.
+- `x-scopes` manifest extension: permission scopes per provider.
 - `x-profile-kind`, `x-overrides`, `x-manage-profiles-url` extension fields on `settings_schema` properties. Turn a string property into a profile picker whose enum is populated at runtime with named config presets; Studio hides the sibling keys listed in `x-overrides` when a profile is selected and surfaces a banner linking to the admin URL. Runtime merges the selected profile's config into blank node fields; explicit fields still win. See [extensions reference](docs/reference/spec/extensions.md#x-profile-kind--x-overrides--x-manage-profiles-url-on-settings-schema-properties).
 - `schemas/node.proto` — canonical gRPC NodeService contract v1.0.0
 - NodeRuntime.grpc configuration object (port, streaming, maxConcurrentStreams, tls)

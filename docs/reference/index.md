@@ -29,6 +29,12 @@ Complete specification reference. Use this section when you need the exact type,
 | [Communication Protocols](/docs/reference/grpc-protocol) | All 9 communication protocols — gRPC, NATS, Kafka, Redis, ZeroMQ, RabbitMQ, WebSocket |
 | [Node Registry API](/docs/reference/node-registry-api) | `repo.flowdsl.com` REST API reference |
 
+## Revisions
+
+| Page | What it covers |
+|------|---------------|
+| [Revisions and Compatibility](/docs/reference/revisions) | Revision hash and lock, flow interface digest, patch / minor / breaking rules, consent list, semver bumps |
+
 ## Schema
 
 The canonical FlowDSL JSON Schema is available at:
